@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: Prep_air
+    database: raw
+    schema: Prep_air
+    tables:
+      - name: bookings
+        columns:
+          - name: booking_id
+            data_type: varchar
+            description: the primary key
+          - name: flight_ids
+            data_type: varchar
+          - name: booking_price
+            data_type: integer
+          - name: frequent_flyer_id
+            data_type: varchar
+
+      - name: customers
+        columns:
+          - name: customer_id
+            data_type: varchar
+          - name: frequent_flyer_id
+            data_type: varchar
+          - name: customer_name
+            data_type: varchar
+          
+      - name: flights
+        columns:
+          - name: flight_id
+            data_type: varchar
+          - name: flight_date
+            data_type: date
+          - name: mileage
+            data_type: number
