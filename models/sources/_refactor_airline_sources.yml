@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: dbt_xfelix_project
+    description: ""
+    tables:
+      - name: bookings
+        description: ""
+        columns:
+          - name: booking_id
+            description: ""
+          - name: flight_ids
+            description: ""
+          - name: booking_price
+            description: ""
+          - name: frequent_flyer_id
+            description: ""
+
+      - name: customers
+        description: ""
+        columns:
+          - name: customer_id
+            description: ""
+          - name: frequent_flyer_id
+            description: ""
+          - name: customer_name
+            description: ""
+
+      - name: flights
+        description: ""
+        columns:
+          - name: flight_id
+            description: ""
+          - name: flight_date
+            description: ""
+          - name: mileage
+            description: ""
