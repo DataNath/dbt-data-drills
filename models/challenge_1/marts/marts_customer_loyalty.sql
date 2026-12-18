@@ -1,3 +1,7 @@
+{{ config(
+    materialized='table'
+) }}
+
 with int_agg_customer_flights as (
     select * from {{ ref('int_refactor_airlines_agg_customer_flights') }}
 ),
