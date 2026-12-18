@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_refactor_airlines_flights
+    description: "{{ doc('flights_table') }}"
+    columns:
+      - name: flight_id
+        description: "{{ doc('flight_id') }}"
+
+      - name: flight_date
+        description: "{{ doc('flight_date') }}"
+
+      - name: mileage
+        description: "{{ doc('mileage') }}"
+
+  - name: stg_refactor_airlines_customers
+    description: "{{ doc('customers_table') }}"
+    columns:
+      - name: customer_id
+        description: "{{ doc('customer_id') }}"
+
+      - name: frequent_flyer_id
+        description: "{{ doc('frequent_flyer_id') }}"
+
+  - name: stg_refactor_airlines_bookings
+    description: "{{ doc('bookings_table') }}"
+    columns:
+      - name: booking_id
+        description: "{{ doc('booking_id') }}"
+
+      - name: booking_price
+        description: "{{ doc('booking_price') }}"
+
+      - name: flight_id
+        description: "{{ doc('flight_id') }}"
+
+      - name: frequent_flyer_id
+        description: "{{ doc('frequent_flyer_id') }}"

@@ -5,33 +5,33 @@ sources:
     description: ""
     tables:
       - name: bookings
-        description: ""
+        description: "{{ doc('bookings_table') }}"
         columns:
           - name: booking_id
-            description: ""
+            description: "{{ doc('booking_id') }}"
           - name: flight_ids
-            description: ""
+            description: "{{ doc('flight_ids') }}"
           - name: booking_price
-            description: ""
+            description: "{{ doc('booking_price') }}"
           - name: frequent_flyer_id
-            description: ""
+            description: "{{ doc('frequent_flyer_id') }}"
 
       - name: customers
-        description: ""
+        description: "{{ doc('customers_table') }}"
         columns:
           - name: customer_id
-            description: ""
+            description: "{{ doc('customer_id') }}"
           - name: frequent_flyer_id
-            description: ""
+            description: "{{ doc('frequent_flyer_id') }}"
           - name: customer_name
-            description: ""
+            description: "{{ doc('customer_name') }}"
 
       - name: flights
-        description: ""
+        description: "{{ doc('flights_table') }}"
         columns:
           - name: flight_id
-            description: ""
+            description: "{{ doc('flight_id') }}"
           - name: flight_date
-            description: ""
+            description: "{{ doc('flight_date') }}"
           - name: mileage
-            description: ""
+            description: "{{ doc('mileage') }}"
