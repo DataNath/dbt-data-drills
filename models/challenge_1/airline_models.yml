@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_airline__customers
+    description: >
+      Standardized customer records from the raw airline data.
+      One row per customer.
+
+  - name: stg_airline__bookings
+    description: >
+      Standardized booking records preserving the original
+      booking grain and flight ID arrays.
+
+  - name: stg_airline__flights
+    description: >
+      Standardized flight records with converted dates.
+      The original date string is retained to preserve
+      legacy spending allocation logic.
+
+  - name: int_airline__booking_flights
+    description: >
+      Expands booking flight ID arrays into individual records.
+      One row per booking-flight occurrence.
+    columns:
+      - name: flight_id
+        description: Individual flight identifier extracted from a booking.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_airline__flights')
+                field: flight_id
+
+  - name: int_airline__customer_flights
+    description: >
+      Enriches booking-flight records with customer and flight
+      information and allocates booking spend using the legacy
+      ranking logic.
+
+  - name: int_airline__customer_yearly_activity
+    description: >
+      Aggregates flight mileage, allocated loyalty spend,
+      and flight counts by frequent flyer, customer, and year.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - frequent_flyer_id
+              - customer_id
+              - loyalty_year

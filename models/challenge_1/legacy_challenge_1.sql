@@ -12,11 +12,13 @@ SELECT
     flatten.value::int AS flight_id,
     booking_price,
     frequent_flyer_id
-from {{target_database}}.{{target_schema}}.bookings,
+FROM {{ ref('bookings') }},
 LATERAL FLATTEN(input => TRY_PARSE_JSON(flight_ids)) flatten
 ) subquery
-LEFT JOIN {{target_database}}.{{target_schema}}.flights ON subquery.flight_id = flights.flight_id
-LEFT JOIN {{target_database}}.{{target_schema}}.customers ON subquery.frequent_flyer_id = customers.frequent_flyer_id
+LEFT JOIN {{ ref('flights') }} AS flights
+    ON subquery.flight_id = flights.flight_id
+LEFT JOIN {{ ref('customers') }} AS customers
+    ON subquery.frequent_flyer_id = customers.frequent_flyer_id
 )
 
 SELECT

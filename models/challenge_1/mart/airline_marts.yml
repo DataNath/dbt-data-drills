@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fct_airline__customer_loyalty
+    description: >
+      Annual loyalty activity and status for airline customers.
+      One row per frequent flyer ID, customer ID, and loyalty year.
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - frequent_flyer_id
+              - customer_id
+              - loyalty_year
+
+    columns:
+      - name: frequent_flyer_id
+        description: Frequent flyer account identifier.
+
+      - name: customer_id
+        description: Identifier of the customer.
+
+      - name: loyalty_year
+        description: Calendar year of flight activity.
+
+      - name: total_mileage
+        description: Total flight mileage accumulated during the year.
+
+      - name: total_loyalty_spend
+        description: Total booking spend allocated to the loyalty year.
+
+      - name: total_flights
+        description: Number of flight occurrences during the year.
+
+      - name: current_status
+        description: Assigned annual loyalty tier.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Bronze', 'Silver', 'Gold', 'Platinum']
