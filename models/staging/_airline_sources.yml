@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: airline_raw
+    description: "zz"
+    database: core_db
+    schema: dbt_ltepozvazquez_project
+    tables:
+      - name: bookings
+        description: ""
+        columns:
+          - name: booking_id
+          - name: flight_ids
+          - name: frequent_flyer_id
+          - name: booking_price
+      - name: customers
+        description: ""
+        columns:
+          - name: customer_id
+          - name: frequent_flyer_id
+          - name: customer_name
+      - name: flights
+        description: ""
+        columns:
+          - name: flight_id
+          - name: flight_date
+          - name: mileage
