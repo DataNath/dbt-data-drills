@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: challenge_1
+    schema: dbt_npurvis_project
+    database: core_db
+    tables:
+      - name: bookings
+      - name: customers
+      - name: flights
