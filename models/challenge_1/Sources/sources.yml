@@ -6,10 +6,11 @@ sources:
     schema: DBT_MGUILLETTE_PROJECT
     tables:
       - name: bookings
+        description: "Table that displays the cost by booking id"
         columns:
           - name: booking_id
             data_type: varchar
-            description: the primary key
+            description: "the primary key."
             data_tests:
               - not_null
               - unique
