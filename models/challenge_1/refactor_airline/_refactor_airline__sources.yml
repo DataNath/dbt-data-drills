@@ -3,8 +3,8 @@ version: 2
 sources:
   - name: refactor_airline
     description: "Data related to Refactor Airline"
-    database: raw
-    schema: 
+    database: core_db
+    schema: dbt_ibantay_project
     tables:
       - name: bookings
         description: ""

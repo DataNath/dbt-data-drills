@@ -10,8 +10,7 @@ renamed as (
 
     select
         customer_id,
-        frequent_flyer_id,
-        customer_name
+        frequent_flyer_id
 
     from source
 
