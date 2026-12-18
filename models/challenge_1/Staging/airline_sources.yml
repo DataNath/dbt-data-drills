@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: airline
+    database: core_db
+    schema: dbt_hshalamkhel_raw
+    tables:
+      - name: bookings
+        columns:
+          - name: booking_id
+            data_type: number
+            data_tests: 
+            - unique 
+            - not_null
+          - name: flight_ids
+            data_type: varchar
+          - name: booking_price
+            data_type: number
+          - name: frequent_flyer_id
+            data_type: varchar
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: source('airline', 'customers')
+                    field: frequent_flyer_id
+            
+      - name: customers
+        columns:
+          - name: customer_id
+            data_type: number
+            data_tests:
+            - unique
+            - not_null
+          - name: frequent_flyer_id
+            data_type: varchar
+            data_tests:
+            - unique
+            - not_null
+          - name: customer_name
+            data_type: varchar
+
+      - name: flights
+        columns:
+          - name: flight_id
+            data_type: number
+            data_tests:
+              - unique
+              - not_null           
+          - name: flight_date
+            data_type: varchar
+          - name: mileage
+            data_type: number
