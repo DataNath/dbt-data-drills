@@ -3,18 +3,28 @@ version: 2
 models:
   - name: marts_customer_loyalty
     description: "{{ doc('marts_customer_loyalty_table') }}"
+    config:
+      contract:
+        enforced: true
     columns:
       - name: frequent_flyer_id
         description: "{{ doc('frequent_flyer_id') }}"
+        data_type: varchar
       - name: customer_id
         description: "{{ doc('customer_id') }}"
+        data_type: int
       - name: loyalty_year
         description: "{{ doc('year_of_flight') }}"
+        data_type: int
       - name: total_mileage
         description: "{{ doc('total_mileage') }}"
+        data_type: int
       - name: total_loyalty_spend
         description: "{{ doc('total_loyalty_spend') }}"
+        data_type: int
       - name: total_flights
         description: "{{ doc('total_flights') }}"
+        data_type: int
       - name: current_status
         description: "{{ doc('current_status') }}"
+        data_type: varchar

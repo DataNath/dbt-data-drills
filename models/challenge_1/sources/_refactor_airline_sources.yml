@@ -3,6 +3,14 @@ version: 2
 sources:
   - name: dbt_xfelix_project
     description: ""
+    config:
+      freshness:
+        warn_after:
+          count: 600
+          period: day
+        error_after: 
+          count: 800
+          period: day
     tables:
       - name: bookings
         description: "{{ doc('bookings_table') }}"
