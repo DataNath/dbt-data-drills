@@ -2,8 +2,8 @@ version: 2
 
 sources:
   - name: Prep_air
-    database: raw
-    schema: Prep_air
+    database: core_db
+    schema: DBT_MGUILLETTE_PROJECT
     tables:
       - name: bookings
         columns:

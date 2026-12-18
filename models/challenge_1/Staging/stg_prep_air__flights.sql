@@ -1,5 +1,5 @@
 with source as (
-    select * from {{ ref("flights")}}
+    select * from {{ source ("Prep_air","flights")}}
 ),
 
 renamed as (
