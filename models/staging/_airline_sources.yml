@@ -17,11 +17,17 @@ sources:
         description: ""
         columns:
           - name: customer_id
+            data_tests:
+              - unique
+              - not_null
           - name: frequent_flyer_id
           - name: customer_name
       - name: flights
         description: ""
         columns:
           - name: flight_id
+            data_tests:
+              - unique
+              - not_null
           - name: flight_date
           - name: mileage

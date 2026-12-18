@@ -11,7 +11,7 @@ renamed as (
     select 
     flight_id,
     to_date(flight_date, 'DD/MM/YYYY') as flight_date, 
-    mileage
+    year(to_date(flight_date, 'DD/MM/YYYY')) as loyalty_year
 
     from source
 
