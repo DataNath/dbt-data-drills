@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_refactor_airline__bookings
+    description: ""
+    columns:
+      - name: booking_id
+        description: "{{ doc('refactor_airline__booking_id') }}"
+      - name: flight_ids
+        description: "{{ doc('refactor_airline__flight_ids') }}"
+      - name: frequent_flyer_id
+        description: "{{ doc('refactor_airline__frequent_flyer_id') }}"
+      - name: booking_price
+        description: "{{ doc('refactor_airline__booking_price') }}"
+      
+  - name: stg_refactor_airline__customers
+    description: ""
+    columns:
+      - name: customer_id
+        description: "{{ doc('refactor_airline__customer_id') }}"
+      - name: frequent_flyer_customer 
+        description: "{{ doc('refactor_airline__frequent_flyer_customer') }}"
+
+  - name: stg_refactor_airline__flights
+    description: ""
+    columns:
+      - name: flight_id
+        description: "{{ doc('refactor_airline__flight_id') }}"
+      - name: flight_date
+        description: "{{ doc('refactor_airline__flight_date') }}"
+      - name: loyalty_year
+        description: "Year of flight"
+      - name: mileage
+        description: "{{ doc('refactor_airline__mileage') }}"

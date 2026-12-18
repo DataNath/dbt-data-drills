@@ -1,4 +1,8 @@
-{{ codegen.generate_base_model(
-    source_name='refactor_airline',
-    table_name='bookings'
+{{ codegen.generate_model_yaml(
+    model_names=[
+        'stg_refactor_airline__bookings',
+        'stg_refactor_airline__customers',
+        'stg_refactor_airline__flights'
+    ],
+    upstream_descriptions=True
 ) }}

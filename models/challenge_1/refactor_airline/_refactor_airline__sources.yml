@@ -10,20 +10,41 @@ sources:
         description: ""
         columns:
           - name: booking_id
+            description: "{{ doc('refactor_airline__booking_id') }}"
+            data_tests:
+            - not_null
+            - unique
+            
           - name: flight_ids
+            description: "{{ doc('refactor_airline__flight_ids') }}"
           - name: frequent_flyer_id
+            description: "{{ doc('refactor_airline__frequent_flyer_id') }}"
           - name: booking_price
+            description: "{{ doc('refactor_airline__booking_price') }}"
 
       - name: customers
         description: ""
         columns:
           - name: customer_id
+            description: "{{ doc('refactor_airline__customer_id') }}"
+            data_tests:
+            - not_null
+            - unique
+            
           - name: frequent_flyer_id
+            description: "{{ doc('refactor_airline__frequent_flyer_customer') }}"
           - name: customer_name
+            description: "{{ doc('refactor_airline__customer_name') }}"
 
       - name: flights
         description: ""
         columns:
           - name: flight_id
+            description: "{{ doc('refactor_airline__flight_id') }}"
+            data_tests:
+            - not_null
+            - unique
           - name: flight_date
+            description: "{{ doc('refactor_airline__flight_date') }}"
           - name: mileage
+            description: "{{ doc('refactor_airline__mileage') }}"

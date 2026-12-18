@@ -12,8 +12,9 @@ A **unique** identifier for bookings. (PK for bookings tabel)
 IDs given to flights. Can have multiple flight IDs for one booking ID.
 {% enddocs %}
 
-{% docs refactor_airline__frequent_flier_id %}
-ID associated with customer if frequent flier. Duplicates for different booking IDs.
+{% docs refactor_airline__frequent_flyer_id %}
+ID associated with customer if frequent flier. Duplicates for different booking IDs, unique in
+the customers table.
 {% enddocs %}
 
 {% docs refactor_airline__booking_price %}
@@ -28,8 +29,8 @@ Refactor Airline's customers.
 Unique customer ID.
 {% enddocs %}
 
-{% docs refactor_airline__frequent_flier_id %}
-ID associated with customer if frequent flier. Unique in the customers table.
+{% docs refactor_airline__frequent_flyer_customer %}
+Frequent Flyer ID renamed.
 {% enddocs %}
 
 {% docs refactor_airline__customer_name %}
