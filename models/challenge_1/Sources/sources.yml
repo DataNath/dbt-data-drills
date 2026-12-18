@@ -10,6 +10,9 @@ sources:
           - name: booking_id
             data_type: varchar
             description: the primary key
+            data_tests:
+              - not_null
+              - unique
           - name: flight_ids
             data_type: varchar
           - name: booking_price
