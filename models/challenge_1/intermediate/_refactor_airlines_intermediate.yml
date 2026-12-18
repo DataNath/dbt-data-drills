@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_refactor_airlines_customer_flights
+    description: "{{ doc('intermediate_customer_flights_table') }}"
+    columns:
+      - name: customer_id
+        description: "{{ doc('customer_id') }}"
+      - name: frequent_flyer_id
+        description: "{{ doc('frequent_flyer_id') }}"
+      - name: year_of_flight
+        description: "{{ doc('year_of_flight') }}"
+      - name: flight_id
+        description: "{{ doc('flight_id') }}"
+      - name: mileage
+        description: "{{ doc('mileage') }}"
+      - name: loyalty_spend
+        description: "{{ doc('loyalty_spend') }}"
+
+  - name: int_refactor_airlines_agg_customer_flights
+    description: "{{ doc('intermediate_agg_customer_flights_table') }}"
+    columns:
+      - name: customer_id
+        description: "{{ doc('customer_id') }}"
+      - name: frequent_flyer_id
+        description: "{{ doc('frequent_flyer_id') }}"
+      - name: year_of_flight
+        description: "{{ doc('year_of_flight') }}"
+      - name: total_loyalty_spend
+        description: "{{ doc('total_loyalty_spend') }}"
+      - name: total_flights
+        description: "{{ doc('total_flights') }}"
+      - name: total_mileage
+        description: "{{ doc('total_mileage') }}"

@@ -50,42 +50,46 @@ Mileage of the flight
 Date of the flight
 {% enddocs %}
 
-{% docs intermediate_customer_flights_table%}
-Intermediate table on the customer-flight grain. Contains information related to loyalty spend and flight mileage
+{% docs intermediate_customer_flights_table %}
+Starts from each booked flight and attaches customer details, flight mileage, and the booking price used to calculate loyalty spend.
 {% enddocs %}
 
 {% docs loyalty_spend %}
-Price of the first flight 
+Booking price assigned to the earliest flight date within a booking. Flights tied at that date each receive the booking price; other rows have no loyalty spend assigned.
 {% enddocs %}
 
 {% docs year_of_flight %}
- Year the flight occured (for each flight_id)
+Calendar year of the flight date.
 {% enddocs %}
 
-{% docs intermediate_agg_customer_flights_table  %}
- Loyalty aggregations for each customer-frequent_flyer_id
+{% docs intermediate_agg_customer_flights_table %}
+Annual totals for loyalty spend, flight count, and mileage, grouped by customer ID, frequent flyer ID, and flight year.
+{% enddocs %}
+
+{% docs marts_customer_loyalty_table %}
+Annual loyalty tier and the spend, mileage, and flight totals used to determine it, at the customer ID, frequent flyer ID, and loyalty year grain.
 {% enddocs %}
 
 {% docs current_status %}
- Customer tiering based on total_mileage,total_loyalty_spend and total_flights. Tiers include:
-|Tier|total_mileage|total_loyalty_spend|total_flights|
-:----|:---|:--|:---|
-|Platinum|>=10000|>=5000>=|5|
-|Gold|>=5000|>=3000|>=3|
-|Silver|>=1000|>=1000|>=1|
-|Bronze|<1000|<1000|>=1|
+Loyalty tier for the year. A customer must meet all three minimums for a tier and receives the highest tier they qualify for.
+
+| Tier | Minimum mileage | Minimum loyalty spend | Minimum flights |
+| --- | ---: | ---: | ---: |
+| Platinum | 10,000 | 5,000 | 5 |
+| Gold | 5,000 | 3,000 | 3 |
+| Silver | 1,000 | 1,000 | 1 |
+
+Bronze is assigned when none of the tiers above qualify.
 {% enddocs %}
 
 {% docs total_loyalty_spend %}
-Sum of loyalty_spend for each customer
+Sum of loyalty spend for the customer and frequent flyer ID in the flight year.
 {% enddocs %}
-
 
 {% docs total_flights %}
-Total flights for each customer
+Count of booked flight rows with a non-null flight ID for the customer and frequent flyer ID in the flight year.
 {% enddocs %}
 
-
 {% docs total_mileage %}
-Total miles traveled for each customer
+Sum of booked flight mileage for the customer and frequent flyer ID in the flight year.
 {% enddocs %}

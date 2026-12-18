@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: marts_customer_loyalty
+    description: "{{ doc('marts_customer_loyalty_table') }}"
+    columns:
+      - name: frequent_flyer_id
+        description: "{{ doc('frequent_flyer_id') }}"
+      - name: customer_id
+        description: "{{ doc('customer_id') }}"
+      - name: loyalty_year
+        description: "{{ doc('year_of_flight') }}"
+      - name: total_mileage
+        description: "{{ doc('total_mileage') }}"
+      - name: total_loyalty_spend
+        description: "{{ doc('total_loyalty_spend') }}"
+      - name: total_flights
+        description: "{{ doc('total_flights') }}"
+      - name: current_status
+        description: "{{ doc('current_status') }}"
