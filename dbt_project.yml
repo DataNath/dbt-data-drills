@@ -27,3 +27,5 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   refactor_friday:
     +schema: refactor_friday
+  marts:
+    +materialized: table
