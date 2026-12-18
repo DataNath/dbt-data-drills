@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: stg_airline_raw__bookings
+    description: "{{doc('stg_airline_raw__bookings')}}"
+    columns:
+    

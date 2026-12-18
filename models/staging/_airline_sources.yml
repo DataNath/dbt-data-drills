@@ -2,32 +2,42 @@ version: 2
 
 sources:
   - name: airline_raw
-    description: "zz"
+    description: "Data related to our Airlines loyalty program"
     database: core_db
     schema: dbt_ltepozvazquez_project
     tables:
       - name: bookings
-        description: ""
+        description: "{{doc('stg_airline_raw__bookings')}}"
         columns:
           - name: booking_id
+            description: "{{doc('stg_airline_raw__booking_id')}}"
           - name: flight_ids
+            description: "{{doc('stg_airline_raw__flight_ids')}}"
           - name: frequent_flyer_id
+            description: "{{doc('stg_airline_raw__frequent_flyer_id')}}"
           - name: booking_price
+            description: "{{doc('stg_airline_raw__booking_price')}}"
       - name: customers
-        description: ""
+        description: "{{doc('stg_airline_raw__customers')}}"
         columns:
           - name: customer_id
+            description: "{{doc('stg_airline_raw__customer_id')}}"
             data_tests:
               - unique
               - not_null
           - name: frequent_flyer_id
+            description: "{{doc('stg_airline_raw__frequent_flyer_id')}}"
           - name: customer_name
+            description: "{{doc('stg_airline_raw__customer_name')}}"
       - name: flights
-        description: ""
+        description: "{{doc('stg_airline_raw__flights')}}"
         columns:
           - name: flight_id
+            description: "{{doc('stg_airline_raw__flight_id')}}"
             data_tests:
               - unique
               - not_null
           - name: flight_date
+            description: "{{doc('stg_airline_raw__flight_date')}}"
           - name: mileage
+            description: "{{doc('stg_airline_raw__flight_mileage')}}"
